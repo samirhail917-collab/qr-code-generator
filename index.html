@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>QR Studio - QR Code Generator</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script><style>
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:system-ui,Arial,sans-serif;background:#080604;color:#f5ecd9;overflow-x:hidden}
+a{color:inherit;text-decoration:none}nav{position:fixed;inset:0 0 auto;z-index:20;display:flex;justify-content:space-between;padding:19px 6vw;background:#080604d9;backdrop-filter:blur(12px);border-bottom:1px solid #e8c4762c}
+.logo{letter-spacing:.34em;font-weight:900;color:#e8c476}.links a{margin-left:24px;opacity:.86}
+.hero{padding:138px 6vw 56px;text-align:center;background:radial-gradient(circle at 50% 0,#6b4d1266,transparent 46%),radial-gradient(circle at 88% 30%,#8b5cff33,transparent 38%)}
+.tag{display:inline-block;border:1px solid #e8c47666;color:#e8c476;border-radius:999px;padding:8px 16px;letter-spacing:.18em;font-size:.75rem;text-transform:uppercase}
+h1{font-family:Georgia,serif;font-weight:500;font-size:clamp(2.9rem,8vw,6rem);line-height:1;margin:20px 0}h1 em{color:#e8c476}
+.lead{max-width:640px;margin:auto;color:#d8c9a6;line-height:1.75;font-size:1.08rem}
+.studio{display:grid;grid-template-columns:1.05fr .95fr;gap:26px;max-width:1120px;margin:44px auto 0;text-align:left}@media(max-width:860px){.studio{grid-template-columns:1fr}.links{display:none}}
+.panel{background:linear-gradient(165deg,#1d160a,#0d0a05);border:1px solid #e8c4763d;border-radius:28px;padding:30px;box-shadow:0 30px 70px #000a}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}.tabs button{border:1px solid #e8c47644;background:transparent;color:#f5ecd9;border-radius:999px;padding:10px 17px;font-weight:800;cursor:pointer}
+.tabs button.on{background:linear-gradient(135deg,#f6dd9a,#b8862b);color:#211503;border-color:transparent}
+label{display:block;margin:16px 0 8px;color:#cbbd97;font-size:.9rem}textarea,input[type=text]{width:100%;padding:15px;border-radius:14px;border:1px solid #e8c4763d;background:#080604;color:#fff;font:inherit}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:16px}input[type=color]{width:100%;height:48px;border:1px solid #e8c4763d;border-radius:12px;background:#080604;padding:4px}
+input[type=range]{width:100%;accent-color:#e8c476}select{width:100%;padding:13px;border-radius:12px;background:#080604;color:#fff;border:1px solid #e8c4763d}
+.btn{display:inline-block;border:0;border-radius:999px;padding:15px 28px;margin:22px 8px 0 0;background:linear-gradient(135deg,#f6dd9a,#b8862b);color:#211503;font-weight:900;cursor:pointer;transition:.3s}
+.btn.ghost{background:transparent;border:1px solid #e8c47666;color:#f5ecd9}.btn:hover{transform:translateY(-3px);box-shadow:0 16px 34px #b8862b44}
+.preview{display:grid;place-items:center;text-align:center}.frame{background:#fff;padding:22px;border-radius:24px;box-shadow:0 0 0 1px #e8c47666,0 26px 60px #000c;animation:float 4.5s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-10px)}}
+#qr img,#qr canvas{display:block;max-width:100%;height:auto}#caption{color:#cbbd97;word-break:break-all;margin-top:18px;max-width:340px}
+section{padding:88px 6vw}h2{font-family:Georgia,serif;font-weight:500;font-size:clamp(2.1rem,5vw,3.6rem);text-align:center;margin:0 0 12px}.sub{text-align:center;color:#cbbd97;margin-bottom:44px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(235px,1fr));gap:22px;max-width:1120px;margin:auto}
+.card{border:1px solid #e8c47633;border-radius:24px;padding:28px;background:#120d06;transition:.32s}.card:hover{transform:translateY(-9px);border-color:#e8c476}
+.card b{font-size:1.25rem;color:#e8c476}.card p{color:#cbbd97;line-height:1.65}
+.steps{display:flex;gap:18px;justify-content:center;flex-wrap:wrap;text-align:center}.step{width:230px;padding:26px;border-radius:22px;background:#120d06;border:1px solid #e8c4762c}
+.step span{display:grid;place-items:center;width:52px;height:52px;margin:0 auto 14px;border-radius:50%;background:linear-gradient(135deg,#f6dd9a,#b8862b);color:#211503;font-weight:900;font-size:1.3rem}
+#history{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}.hist{border:1px solid #e8c47644;background:transparent;color:#f5ecd9;border-radius:999px;padding:9px 15px;cursor:pointer;max-width:260px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+footer{text-align:center;padding:44px;color:#9c8c63;border-top:1px solid #e8c47626}
+.reveal{opacity:0;transform:translateY(40px);transition:opacity .85s,transform .85s}.reveal.show{opacity:1;transform:none}
+</style></head><body>
+<nav><a class="logo" href="#">QR STUDIO</a><div class="links"><a href="#studio">Generator</a><a href="#features">Features</a><a href="#how">How it works</a></div></nav>
+<header class="hero"><span class="tag">Free · Open Source · MIT</span><h1>Beautiful QR codes,<br><em>instantly.</em></h1>
+<p class="lead">Create polished QR codes for links, Wi-Fi, email and text. Customise colours and size, then download a crisp PNG - everything runs in your browser.</p>
+<div class="studio" id="studio"><div class="panel">
+<div class="tabs"><button data-type="url" class="on">Link</button><button data-type="wifi">Wi-Fi</button><button data-type="email">Email</button><button data-type="text">Text</button></div>
+<label id="mainLabel">Website link</label><textarea id="main" rows="3">https://github.com/samirhail917-collab</textarea>
+<div id="wifiFields" style="display:none"><label>Wi-Fi password</label><input type="text" id="wifiPass" placeholder="Password"></div>
+<div class="row"><div><label>Code colour</label><input type="color" id="dark" value="#1a1205"></div>
+<div><label>Background</label><input type="color" id="light" value="#ffffff"></div></div>
+<div class="row"><div><label>Size: <b id="sizeVal">280</b>px</label><input type="range" id="size" min="160" max="440" step="20" value="280"></div>
+<div><label>Error correction</label><select id="level"><option value="M">Medium</option><option value="L">Low</option><option value="Q">Quartile</option><option value="H">High</option></select></div></div>
+<button class="btn" id="download">Download PNG</button><button class="btn ghost" id="copy">Copy text</button><div id="msg" style="color:#9be15d;margin-top:14px"></div></div>
+<div class="panel preview"><div><div class="frame"><div id="qr"></div></div><div id="caption"></div></div></div></div></header>
+<section id="features"><h2 class="reveal">Made for sharing</h2><p class="sub reveal">Everything updates live as you type.</p><div class="cards">
+<article class="card reveal"><b>Four presets</b><p>Link, Wi-Fi, email and plain text - formatted correctly for phone cameras.</p></article>
+<article class="card reveal"><b>Your colours</b><p>Match your brand with custom code and background colours.</p></article>
+<article class="card reveal"><b>Crisp PNG</b><p>Download at up to 440px, ready for posters, menus and packaging.</p></article>
+<article class="card reveal"><b>Private by design</b><p>Codes are generated locally in your browser. Nothing is uploaded.</p></article></div></section>
+<section id="how"><h2 class="reveal">How it works</h2><p class="sub reveal">Three steps, ten seconds.</p><div class="steps">
+<div class="step reveal"><span>1</span><b>Choose a type</b><p>Link, Wi-Fi, email or text.</p></div>
+<div class="step reveal"><span>2</span><b>Style it</b><p>Colours, size and error correction.</p></div>
+<div class="step reveal"><span>3</span><b>Download</b><p>Save the PNG and share it anywhere.</p></div></div>
+<h2 class="reveal" style="margin-top:70px;font-size:2rem">Recent codes</h2><p class="sub">Click one to load it again.</p><div id="history"></div></section>
+<footer>QR Studio - open source under the MIT licence. QR generation uses the qrcodejs library (MIT) via CDN. Free to use with credit.</footer>
+<script>
+let type='url';const $=id=>document.getElementById(id);let history=[];try{history=JSON.parse(localStorage.getItem('qr-history'))||[]}catch(e){}
+const labels={url:'Website link',wifi:'Wi-Fi network name (SSID)',email:'Email address',text:'Your text'};
+const samples={url:'https://github.com/samirhail917-collab',wifi:'MyHomeWiFi',email:'hello@example.com',text:'Hello from QR Studio'};
+function payload(){const v=$('main').value.trim();if(type==='wifi')return 'WIFI:T:WPA;S:'+v+';P:'+$('wifiPass').value+';;';
+ if(type==='email')return 'mailto:'+v;return v}
+function draw(){const text=payload()||' ';$('qr').innerHTML='';
+ new QRCode($('qr'),{text,width:+$('size').value,height:+$('size').value,colorDark:$('dark').value,colorLight:$('light').value,correctLevel:QRCode.CorrectLevel[$('level').value]});
+ $('caption').textContent=text;$('sizeVal').textContent=$('size').value}
+function renderHistory(){$('history').innerHTML='';history.slice(0,8).forEach(h=>{const b=document.createElement('button');b.className='hist';b.textContent=h;
+ b.onclick=()=>{$('main').value=h;draw()};$('history').append(b)})}
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{type=b.dataset.type;
+ document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x===b));
+ $('mainLabel').textContent=labels[type];$('main').value=samples[type];$('wifiFields').style.display=type==='wifi'?'block':'none';draw()});
+['main','wifiPass','dark','light','size','level'].forEach(id=>$(id).addEventListener('input',draw));
+$('download').onclick=()=>{const img=$('qr').querySelector('img'),cv=$('qr').querySelector('canvas');
+ const url=img&&img.src?img.src:cv.toDataURL('image/png');const a=document.createElement('a');a.href=url;a.download='qr-code.png';a.click();
+ const p=payload();history=[p,...history.filter(h=>h!==p)];localStorage.setItem('qr-history',JSON.stringify(history));renderHistory();$('msg').textContent='Downloaded.'};
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText(payload());$('msg').textContent='Copied.'}catch(e){$('msg').textContent='Copy not available here.'}};
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('show');io.unobserve(e.target)}}),{threshold:.15});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));draw();renderHistory();
+</script></body></html>
